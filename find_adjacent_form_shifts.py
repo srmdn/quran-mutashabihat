@@ -9,6 +9,8 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from find_candidates import tokenize
+
 LOCATION = re.compile(r'^\((\d+):(\d+):(\d+):(\d+)\)$')
 PERSON = re.compile(r'^[123](?:M|F)?[SDP]$')
 ASPECTS = {'PERF', 'IMPF', 'IMPV'}
@@ -17,6 +19,7 @@ ASPECTS = {'PERF', 'IMPF', 'IMPV'}
 def load_morphology(path):
     verses = defaultdict(list)
     seen = set()
+    word_counts = defaultdict(int)
     with path.open(encoding='utf-8') as source:
         for line_number, line in enumerate(source, 1):
             if not line.strip() or line.startswith('#') or line.startswith('LOCATION\t'):
@@ -30,6 +33,7 @@ def load_morphology(path):
                 raise ValueError(f'invalid or duplicate corpus location at row {line_number}')
             seen.add(location)
             ref = (surah, ayah)
+            word_counts[ref] = max(word_counts[ref], word)
             verses[ref]  # Include verses even when they have no annotated verb.
             features = columns[3].split('|')
             if columns[2] != 'V' or 'STEM' not in features:
@@ -44,13 +48,14 @@ def load_morphology(path):
                                 'aspect': aspect[0] if aspect else None})
     if not seen:
         raise ValueError('empty corpus')
-    return verses
+    return verses, word_counts
 
 
-def candidates(quran, morphology, excluded):
+def candidates(quran, morphology, excluded, word_counts):
     refs = [(int(v['surah']), int(v['ayah'])) for v in quran]
-    if len(refs) != len(set(refs)) or refs != sorted(refs) or set(refs) != set(morphology):
+    if len(refs) != len(set(refs)) or refs != sorted(refs) or set(refs) != set(morphology) or set(refs) != set(word_counts):
         raise ValueError('Quran and corpus verse references do not match')
+    texts = {(int(v['surah']), int(v['ayah'])): v['text_ar'] for v in quran}
     output = []
     for left, right in zip(refs, refs[1:]):
         if left[0] != right[0] or right[1] != left[1] + 1 or (left, right) in excluded:
@@ -68,9 +73,19 @@ def candidates(quran, morphology, excluded):
                                     'ayah1_features': {k: a[k] for k in changes},
                                     'ayah2_features': {k: b[k] for k in changes}})
         if matches:
+            # Signals are search priorities, not a likelihood or acceptance decision.
+            shared = set(tokenize(texts[left])) & set(tokenize(texts[right]))
+            boundary = any(m['ayah1_word'] > word_counts[left] - 5 and m['ayah2_word'] <= 5 for m in matches)
+            common_only = all(m['root_buckwalter'] in ('qwl', 'kwn') for m in matches)
+            signals = {'shared_normalized_words': len(shared), 'boundary_within_five': boundary,
+                       'only_common_roots': common_only}
+            score = (2 if len(shared) >= 3 else 0) + int(boundary) - int(common_only)
             output.append({'ayah1': f'{left[0]}:{left[1]}', 'ayah2': f'{right[0]}:{right[1]}',
                            'type': 'adjacent_form_shift', 'review_state': 'needs-human-review',
-                           'suggested_category': 'adjacent_form_shift', 'matches': matches})
+                           'suggested_category': 'adjacent_form_shift', 'matches': matches,
+                           'priority_score': score, 'priority_signals': signals})
+    output.sort(key=lambda c: (-c['priority_score'], tuple(map(int, c['ayah1'].split(':'))),
+                               tuple(map(int, c['ayah2'].split(':')))))
     return output
 
 
@@ -83,7 +98,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True, help='new local review file; never overwrites')
     args = parser.parse_args()
     quran = json.loads(args.quran.read_text(encoding='utf-8'))
-    morphology = load_morphology(args.corpus)
+    morphology, word_counts = load_morphology(args.corpus)
     excluded = set()
     known_refs = {(int(v['surah']), int(v['ayah'])) for v in quran}
     def add_pair(a, b):
@@ -100,10 +115,11 @@ def main():
         for row in snapshot['records']:
             add_pair(f"{row['ayah1_surah']}:{row['ayah1_ayah']}",
                      f"{row['ayah2_surah']}:{row['ayah2_ayah']}")
-    result = candidates(quran, morphology, excluded)
+    result = candidates(quran, morphology, excluded, word_counts)
     with args.output.open('x', encoding='utf-8') as out:
         json.dump({'source': 'Quranic Arabic Corpus morphology v0.4, Kais Dukes (2011), https://corpus.quran.com/',
                    'notice': 'Research leads only; human review required. Do not bulk accept.',
+                   'priority_version': 'adjacent-priority-v1',
                    'candidates': result}, out, ensure_ascii=False, indent=2)
         out.write('\n')
     print(f'Wrote {len(result)} review leads to {args.output}')

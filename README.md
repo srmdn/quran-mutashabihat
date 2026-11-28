@@ -167,6 +167,16 @@ python3 find_adjacent_form_shifts.py \
   --output /tmp/adjacent-review.json
 ```
 
+Results are ordered by a transparent exploratory priority score, not confidence:
++2 when at least three distinct normalized whole-verse words match, +1 when any
+matched corpus verb falls in the last five corpus words of the first verse and
+first five of the second, and −1 when all matching roots are `qwl` or `kwn`.
+Signals are shown alongside the score, ties use canonical reference order, and
+no lead is removed by ranking. Normalized overlap can reward common words or
+long verses; word positions are corpus positions, not validated app highlight
+indices. See [the initial pilot](evaluations/adjacent-priority-pilot.md) for the
+sample, judgments, and limitations. This is not a measured probability of error.
+
 The command excludes all statuses in `pairs.json`. Optionally pass
 `--production-relations /path/to/private-export.json` to exclude current live
 pair keys without copying their metadata. A snapshot may be stale: check a
