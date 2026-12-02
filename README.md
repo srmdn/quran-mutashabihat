@@ -46,10 +46,10 @@ Pairs are canonical: `ayah1` always has a lower absolute Quran position than `ay
 
 ## Dataset stats
 
-- **Curated**: 286 pairs (accepted relations, matching live values)
+- **Curated**: 290 pairs (accepted relations, matching live values)
 - **Pending**: 1,359 pairs (baseline or live candidates awaiting review)
 - **Dropped**: 15 pairs (reviewed and rejected)
-- **Total**: 1,660 pairs
+- **Total**: 1,664 pairs
 
 ## Data sources
 
@@ -65,6 +65,22 @@ single-verse pairs only. Attribution is preserved as requested by the original
 author.
 
 ## Usage
+
+## Drift check
+
+`check_drift.py` compares the curated keys in this dataset with the HifzLink
+application seed, and optionally with a HifzLink SQLite snapshot:
+
+```sh
+python3 check_drift.py --seed ../hifzlink/staging/data/relations.seed.json
+python3 check_drift.py --seed ../hifzlink/staging/data/relations.seed.json \
+  --sqlite /path/to/relations.db
+```
+
+The snapshot rule requires every live row with `source='manual'` to exist here as
+`curated`. Notes, categories, and review flags are ignored on purpose. Run it
+after any admin curation session; accepted pairs belong in `pairs.json` the same
+day.
 
 Consumers must filter by `status: "curated"` for production use. Pending pairs
 have not been reviewed. Dropped pairs were reviewed and rejected; the `note`
