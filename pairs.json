@@ -217,6 +217,13 @@
     "status": "curated"
   },
   {
+    "ayah1": "2:49",
+    "ayah2": "14:6",
+    "category": "lafzi",
+    "note": "",
+    "status": "curated"
+  },
+  {
     "ayah1": "2:53",
     "ayah2": "5:19",
     "category": "",
@@ -288,9 +295,23 @@
   },
   {
     "ayah1": "2:62",
+    "ayah2": "2:262",
+    "category": "lafzi",
+    "note": "",
+    "status": "curated"
+  },
+  {
+    "ayah1": "2:62",
     "ayah2": "2:274",
     "category": "lafzi",
     "note": "Verbatim within Al-Baqarah: 'for them is their reward with their Lord, and no fear will there be upon them, nor will they grieve'; 2:62 is the reward for sincere believers of any community, 2:274 is the reward for those who spend in charity.",
+    "status": "curated"
+  },
+  {
+    "ayah1": "2:62",
+    "ayah2": "2:277",
+    "category": "lafzi",
+    "note": "",
     "status": "curated"
   },
   {
@@ -305,6 +326,13 @@
     "ayah2": "2:93",
     "category": "lafzi",
     "note": "Verbatim within Al-Baqarah: 'when We took your covenant and raised the mountain above you: hold firmly to what We have given you'; 2:63 recounts the Sinai covenant, 2:93 repeats the same event as part of a longer indictment of Bani Israel's broken promises.",
+    "status": "curated"
+  },
+  {
+    "ayah1": "2:63",
+    "ayah2": "7:171",
+    "category": "lafzi",
+    "note": "",
     "status": "curated"
   },
   {

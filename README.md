@@ -46,10 +46,10 @@ Pairs are canonical: `ayah1` always has a lower absolute Quran position than `ay
 
 ## Dataset stats
 
-- **Curated**: 286 pairs (accepted relations, matching live values)
+- **Curated**: 290 pairs (accepted relations, matching live values)
 - **Pending**: 1,359 pairs (baseline or live candidates awaiting review)
 - **Dropped**: 15 pairs (reviewed and rejected)
-- **Total**: 1,660 pairs
+- **Total**: 1,664 pairs
 
 ## Data sources
 
