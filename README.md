@@ -190,8 +190,7 @@ first five of the second, and −1 when all matching roots are `qwl` or `kwn`.
 Signals are shown alongside the score, ties use canonical reference order, and
 no lead is removed by ranking. Normalized overlap can reward common words or
 long verses; word positions are corpus positions, not validated app highlight
-indices. See [the initial pilot](evaluations/adjacent-priority-pilot.md) for the
-sample, judgments, and limitations. This is not a measured probability of error.
+indices. This is not a measured probability of error.
 
 The command excludes all statuses in `pairs.json`. Optionally pass
 `--production-relations /path/to/private-export.json` to exclude current live
@@ -228,5 +227,4 @@ verb-form detector. Review actual Arabic and memorization relevance individually
 never auto-accept or copy the output into the application's candidate import.
 The object-shaped review file is incompatible with the ordinary exporter and
 will not overwrite an existing file. It does not modify `pairs.json`, the app
-seed, live relations or the existing review queue. See the small
-[initial pilot](evaluations/adjacent-wording-pilot.md) for its limitations.
+seed, live relations or the existing review queue.
