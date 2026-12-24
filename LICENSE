@@ -1,0 +1,35 @@
+Licensing and attribution by component
+======================================
+
+Curated HifzLink dataset
+------------------------
+The HifzLink-curated entries in pairs.json marked `status: "curated"` are
+available under the Creative Commons Attribution 4.0 International license:
+
+  https://creativecommons.org/licenses/by/4.0/legalcode
+
+Give appropriate credit to HifzLink contributors, link to the dataset and the
+license, retain applicable notices, and indicate if changes were made. For
+example: "Quran Mutashabihat dataset by HifzLink contributors, CC BY 4.0",
+with links to https://github.com/srmdn/quran-mutashabihat and the license.
+The license allows sharing and adaptation, including commercial use, subject
+to its terms. The full legal code linked above governs if this summary differs.
+
+Other entries and sources
+-------------------------
+`pairs.json` also contains pending leads and dropped entries. These statuses
+describe review decisions, not a blanket license for their contents. Some
+pending pairs are derived from Waqar Akram's Quran Mutashabihat Data:
+
+  https://github.com/Waqar144/Quran_Mutashabihat_Data
+
+Waqar publishes that source data under CC0 1.0 Universal and appreciates being
+credited. See the source project's README and license for its terms and
+attribution context. This notice does not assert that CC0 covers every note or
+other contribution in this repository, or that CC BY 4.0 covers all pending or
+dropped entries.
+
+This notice does not grant a blanket license for the repository's scripts,
+third-party materials, Quran text, translations, or the wider HifzLink runtime
+catalog. Refer to each component's own source and terms. The HifzLink application
+code's MIT license is documented separately in its repository.

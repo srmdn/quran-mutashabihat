@@ -3,6 +3,11 @@
 A curated dataset of mutashabihat (similar or repeated) Quran verse pairs. It
 helps huffaz distinguish verses that are easy to confuse during recitation.
 
+For reuse, select entries with `status: "curated"`; those entries are available
+under CC BY 4.0. See [LICENSE](LICENSE) for scope, attribution, and third-party
+sources. The file also contains pending and dropped entries; the entire file
+is not a list of accepted pairs.
+
 ## Format
 
 All pairs are stored in `pairs.json` as a flat array:
@@ -60,11 +65,33 @@ Pending pairs are derived from:
 > Waqar Akram, *Quran Mutashabihat Data*
 > https://github.com/Waqar144/Quran_Mutashabihat_Data
 
-Multi-verse block entries from that dataset are excluded. The dataset contains
-single-verse pairs only. Attribution is preserved as requested by the original
-author.
+Multi-verse block entries from that dataset are excluded. This dataset contains
+single-verse pairs only. Waqar publishes the source data under [CC0 1.0](https://github.com/Waqar144/Quran_Mutashabihat_Data/blob/master/LICENSE)
+and appreciates attribution. We credit Waqar Akram and his source project here.
+See [LICENSE](LICENSE) for the scope of each notice; the source license does not
+by itself establish a license for every note or other contribution in this repo.
 
 ## Usage
+
+Select the curated entries when using the accepted HifzLink dataset. `pending`
+entries are review leads; `dropped` entries were reviewed and rejected. Neither
+status should be presented as an accepted pair.
+
+```js
+const pairs = require('./pairs.json');
+const curated = pairs.filter(p => p.status === 'curated');
+```
+
+For curated data, give appropriate credit to HifzLink contributors, link to the
+[dataset](https://github.com/srmdn/quran-mutashabihat) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+and indicate changes. For example: “Quran Mutashabihat dataset by HifzLink
+contributors, CC BY 4.0” with links to the dataset and license. Preserve any
+other applicable notices; see [LICENSE](LICENSE) for component-specific terms.
+
+The HifzLink application catalog is broader than this curated subset and can
+include automatically identified relations accepted in batches. `pairs.json`
+and the app seed are not an exact download of the entire active app catalog.
+See the [HifzLink repository](https://github.com/srmdn/hifzlink) for its source.
 
 ## Drift check
 
@@ -81,15 +108,6 @@ The snapshot rule requires every live row with `source='manual'` to exist here a
 `curated`. Notes, categories, and review flags are ignored on purpose. Run it
 after any admin curation session; accepted pairs belong in `pairs.json` the same
 day.
-
-Consumers must filter by `status: "curated"` for production use. Pending pairs
-have not been reviewed. Dropped pairs were reviewed and rejected; the `note`
-field explains why.
-
-```js
-const pairs = require('./pairs.json');
-const curated = pairs.filter(p => p.status === 'curated');
-```
 
 ## Maintenance Scripts
 
@@ -135,9 +153,9 @@ QURAN_JSON=/path/to/quran.json python3 find_candidates.py
 
 ## License
 
-Curated data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-
-Pending pairs derived from Waqar144's dataset: no formal license; attribution required (see above).
+See [LICENSE](LICENSE) for the CC BY 4.0 terms applying to curated data and
+for source-specific licensing and attribution. The statement does not assign
+a blanket license to every file or to every entry in `pairs.json`.
 
 ## Refining automatic runtime labels
 
