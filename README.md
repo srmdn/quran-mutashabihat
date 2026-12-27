@@ -47,6 +47,11 @@ All pairs are stored in `pairs.json` as a flat array:
 | `adjacent_form_shift` | Related verb forms change across consecutive verses; manually verified |
 | `structural` | Similar grammatical or rhetorical structure |
 
+These are dataset labels, including historical classifications. The app's
+current `lafzi` guidance refers to complete verses with identical or nearly
+identical wording; a shared phrase alone does not meet that definition. Existing
+dataset labels have not all been reclassified against that guidance.
+
 Pairs are canonical: `ayah1` always has a lower absolute Quran position than `ayah2`.
 
 ## Dataset stats
@@ -99,8 +104,8 @@ See the [HifzLink repository](https://github.com/srmdn/hifzlink) for its source.
 application seed, and optionally with a HifzLink SQLite snapshot:
 
 ```sh
-python3 check_drift.py --seed ../hifzlink/staging/data/relations.seed.json
-python3 check_drift.py --seed ../hifzlink/staging/data/relations.seed.json \
+python3 check_drift.py --seed /path/to/hifzlink/data/relations.seed.json
+python3 check_drift.py --seed /path/to/hifzlink/data/relations.seed.json \
   --sqlite /path/to/relations.db
 ```
 
@@ -138,8 +143,9 @@ least six words or Jaccard matches of at least 0.7 as medium, and the rest as
 exploratory. These are search priorities only, not acceptance decisions.
 Generated `candidates.json` is a local review artifact. HifzLink's versioned
 `data/curation_candidates.json` is a compact copy used to initialize the
-private admin review queue; candidates remain outside the public catalog until
-an administrator accepts them.
+private admin review queue. Candidates still pending in that queue are outside
+the public catalog. An administrator may also accept candidates in batches;
+batch acceptance does not mean each pair has been individually reviewed.
 
 To prepare the app's compact review file after generating candidates:
 
@@ -166,8 +172,8 @@ must stay outside Git. Use `plan --help`, `apply --help`, and `export --help`.
 
 Build the analyzer from the matching HifzLink feature revision with
 `go build -o /tmp/hifzlink-analyze ./scripts/analyze_curation`. The analyzer owns
-the `wording-v2` rules, shared with the application; see its `docs/CURATION.md`
-for thresholds, priority, highlights, and limitations. Use `export` to refine
+the `wording-v2` rules, shared with the application; inspect the analyzer source
+and tests for thresholds, priority, highlights, and limitations. Use `export` to refine
 compact candidate suggestions before importing them. The earlier candidate
 detector output alone is not the final label assignment.
 
